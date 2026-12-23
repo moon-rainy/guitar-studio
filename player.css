@@ -1,0 +1,159 @@
+#scale g{transform-origin:240px 247px;transition:transform .13s linear}
+.wire path:first-child{opacity:0}
+.wire.active path:first-child{opacity:.45}
+.wire.active path:nth-child(2){stroke:#c1ff66;stroke-width:3.4}
+.wire.active path:last-child{stroke:#efffb8}
+button{touch-action:manipulation;transition:background .16s,color .16s,scale .14s}
+button:active{scale:.96}
+main>section,main>.panels,.fingerbar,.next{animation:appear .22s ease-out}
+@keyframes appear{from{opacity:.35;transform:translateY(5px)}}
+select,.fingerbar,.speed{background:#1c1e21;color:white;border:1px solid var(--line);border-radius:12px}
+select{padding:10px 24px;font:inherit;cursor:pointer}
+.stage h2{margin:0 0 5px;font-size:26px}
+#lineNo{color:var(--green)}
+.transport,.fingerbar{display:grid;gap:14px;align-items:center}
+
+
+
+
+
+#run{background:var(--green);color:#121610}
+
+#total{white-space:nowrap;margin-left:16px}
+#seek{cursor:pointer;height:5px}
+.transport{grid-template-columns:1fr auto 1fr;margin-top:22px}
+.transport>div{display:flex;align-items:center}
+.speed{justify-self:start;font-size:14px}
+.options{justify-self:end;gap:6px}
+.options button{font-size:14px;padding:10px}
+.options [aria-pressed=true]{background:#303929;color:var(--green)}
+#run{font-weight:bold;min-width:138px;border-radius:40px;padding:15px}
+.fingerbar{position:sticky;bottom:10px;margin-top:18px;padding:20px;grid-template-columns:1fr 1fr .8fr;border-radius:20px;box-shadow:0 10px 20px #10111388}
+.fingerbar button{justify-content:space-around;width:100%;color:white;text-align:left}
+.fingerbar svg{width:48%;max-width:165px}
+.fingerbar b,.fingerbar small{display:block}
+.fingerbar button b{font-size:29px;margin:6px 0}
+#now b{color:var(--green)}
+#soon,.fingerbar aside{border-left:1px solid #37393b;padding-left:14px}
+.fingerbar aside{padding-left:28px;line-height:2}
+@media(max-width:950px){
+.fingerbar{grid-template-columns:1fr 1fr}.fingerbar aside{display:none}
+nav{gap:4px;margin-right:0}
+}
+@media(max-width:760px){
+nav button{width:25%;padding:6px}
+.player .title{margin-bottom:10px}
+select{padding:7px 12px;font-size:14px}
+.stage{padding:14px}
+.stage h2{font-size:20px}
+.stage small,#lineNo,.fingerbar small,.speed,.options button{font-size:12px}
+
+
+
+
+
+.transport{grid-template-columns:auto auto;gap:10px;margin-top:10px}
+.actions{grid-column:span 2;grid-row:1;justify-self:center}
+#run{padding:11px}
+.speed button,.options button{padding:8px}
+.fingerbar{bottom:70px;padding:10px 4px;margin-top:10px;gap:0}
+#soon{padding:0}
+.fingerbar button{flex-direction:column;padding:0;gap:4px;text-align:center}
+.fingerbar svg{width:80%;max-width:130px}
+.fingerbar button b{font-size:20px;margin:1px}
+}
+@media(max-height:730px) and (max-width:760px){
+.fingerbar svg{max-width:104px}.fingerbar button span small:last-child{display:none}
+
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#soon>small{display:block;margin-top:10px}#soon{text-align:center} @media(max-width:760px){.fingerbar aside{display:block;grid-column:span 2;text-align:center;border:0;padding:6px 0 0;font-size:12px}.fingerbar aside small{line-height:1.5}.fingerbar aside br:first-child{display:none}.fingerbar aside small{font-size:0}.fingerbar aside small:after{content:"1 食指　2 中指　3 无名指　○ 空弦　× 不弹";font-size:12px}} @media(max-height:750px) and (max-width:760px){.fingerbar aside{display:none}}
+.accompany{padding-top:16px}
+.accompany .title{margin-bottom:10px}
+.accompany .stage{padding:16px 26px;position:relative}
+.parts{position:absolute;right:24px;top:48px}
+.parts select,.strum select{font-size:14px;padding:6px 10px}
+.parts button,.words a{color:var(--green);font-size:14px}
+.words{text-align:center;padding:8px 0;overflow-wrap:anywhere}
+.words strong{font-size:21px;display:block;margin-bottom:4px}
+.words small{display:block;min-height:20px}
+
+
+
+
+.accompany .transport{margin-top:12px}
+.accompany .fingerbar{margin-top:12px;padding:10px}
+.accompany .fingerbar button{padding:4px}
+#strokes{display:flex;gap:6px;margin:6px 0}
+#strokes span{font-size:14px;background:#303236;padding:5px 11px;border-radius:10px;line-height:1.35;text-align:center}
+#strokes span.lit{background:var(--green);color:#191b1b}
+#strokes b{font-size:20px}
+.strum small{line-height:1.6}
+#raw{width:100%;margin-top:10px;height:130px;background:#161819;padding:10px;border-radius:10px}
+article input[type=number]{width:56px}
+article label{display:inline-block;font-size:14px}
+#problem{color:#ffbe81}
+@media(max-width:950px){
+.accompany .fingerbar .strum{display:flex;align-items:center;justify-content:center;gap:12px;grid-column:span 2;border:0;padding:0}
+.accompany .strum small{display:none}
+.parts{position:static;margin:5px 0}
+.parts button{padding:4px}
+.accompany .stage{padding:12px}
+
+
+
+.words strong{font-size:16px}
+.accompany .fingerbar svg{max-width:110px}
+.accompany .fingerbar{padding:5px}
+.strum select{padding:6px;font-size:12px}
+#strokes span{padding:3px 8px}
+#strokes b{font-size:16px}
+.words{padding:5px 0}
+}
+@media(max-width:380px){
+
+.accompany .title select{max-width:127px}
+.accompany .stage small{font-size:11px}
+#strokes span{padding:2px 5px}
+}
+@media(max-height:760px) and (min-width:951px){
+.accompany .fingerbar svg{max-width:115px}
+.accompany .stage{padding:10px 22px}
+.accompany .fingerbar{padding:5px}
+
+}
+
+.gigbar{gap:10px;justify-content:center;margin:4px auto}
+.gigbar select,.gigbar button{font-size:14px;padding:7px 14px}
+.gigbar button,.chordList a{color:var(--green)}
+.gigbar button{background:#303929}
+.chartModal{width:min(660px,96%);padding:20px}
+.chartModal p{font-size:14px;margin:8px 0}
+.chordList h3{font-size:15px;color:#a4abae}
+.chordList .row{gap:8px;margin:6px 0}
+.chordList button{flex:1;padding:8px 2px;background:#24282a;justify-content:space-around;gap:3px}
+.chordList .here,.chordList button:hover{color:var(--green);background:#303929}
+.chordList span{font-size:14px;min-width:38px}
+.chordList small{display:block;font-size:11px}
+.chordList a{font-size:13px;text-decoration:none}
+@media(min-width:1050px){.gigbar{position:absolute;left:24px;top:75px;flex-direction:column;gap:4px;align-items:flex-start}.gigbar button,.gigbar select{padding:5px 10px}}
+@media(max-width:420px){.chartModal{padding:10px}.chordList span{font-size:12px}.gigbar select,.gigbar button{font-size:12px;padding:6px 9px}}
+
+
+.liveStrip button{display:flex;flex-direction:column;min-width:0}
+.liveStrip button div{display:flex;width:100%;justify-content:space-evenly}
+.liveStrip button span{flex:1;min-width:0}
+@media(max-width:540px){
+.accompany .liveStrip button span{flex-direction:column;font-size:14px}
+.accompany .liveStrip button em{font-size:16px}
+.accompany .liveStrip button strong{font-size:clamp(12px,4.1vw,18px)}
+.accompany .liveStrip button[style$="span 1"] strong{font-size:10px}
+
+}
+
+.gigbar{gap:4px}
+@media(min-width:1050px){.gigbar{display:grid;grid-template-columns:auto auto;top:78px}.gigbar select{grid-column:span 2}}
+.speed .orig{padding:5px 8px;color:var(--green);font-size:12px}
+@media(max-width:480px){.speed button{padding:6px}.options{gap:0}.options button{padding:6px}.gigbar button,.gigbar select{padding:6px}.chordList small{font-size:10px}.accompany .fingerbar button b{font-size:19px}}
+@media(max-width:370px){.speed .orig{padding:3px}.gigbar button,.gigbar select{font-size:11px;padding:4px}.accompany .stage{padding:8px}.speed button,.options button{padding:4px}}
+@media(max-width:760px){nav button{width:20%;padding-inline:0;white-space:nowrap}} @media(min-width:761px) and (max-width:900px){nav button{font-size:14px;gap:5px;padding-inline:5px}}

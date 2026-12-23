@@ -1,0 +1,97 @@
+*{box-sizing:border-box}
+:root{--green:#c0f869;--line:#303336;color-scheme:dark;font:16px "Microsoft YaHei UI","PingFang SC",sans-serif;background:#101113;color:#f6f7f5}
+body,h1{margin:0}
+.wrap{width:min(1100px,92%);margin:auto}
+header{border-bottom:1px solid #26282b;background:#151618}
+header .wrap,.row,nav,button,h1,.modes,header strong,.legend,.status,.beats{display:flex;align-items:center}
+header .wrap,.row{justify-content:space-between}
+header .wrap{height:76px}
+header strong{gap:11px;font-size:24px;letter-spacing:2px}
+header strong svg,.chosen,h1 button:hover,.legend svg,.lesson h2+div h2{color:var(--green)}
+button{display:inline-flex;justify-content:center;gap:9px;padding:11px 16px;border:0;border-radius:12px;background:transparent;color:#b5b8bb;font:inherit;cursor:pointer;transition:background .18s,color .18s}
+button:hover{background:#ffffff0d;color:white}
+nav{height:100%;gap:12px;margin-right:40px}
+@media(max-width:960px){nav button{padding-inline:8px}}
+nav button{height:100%;border-radius:0;position:relative}
+.chosen:after{content:"";position:absolute;bottom:0;height:3px;width:80%;background:var(--green)}
+#gear,h1 button{padding:9px}
+#gear svg{width:24px;height:24px}
+main{padding:36px 0}
+h1{font-size:30px;gap:4px}
+main>h1,.title{margin-bottom:24px}
+.modes{background:#1c1e21;padding:4px;border:1px solid var(--line);border-radius:13px}
+.modes button{padding:7px 24px;font-size:15px;border-radius:9px}
+.on,.on:hover{background:#363a3d;color:white}
+.panels{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}
+section,.next,dialog{background:#1b1d20;border:1px solid var(--line);border-radius:22px;padding:28px 32px;color:inherit}
+.panels section{text-align:center;overflow:hidden;height:530px;position:relative}
+.meter{background:radial-gradient(ellipse at top,#242928,transparent 70%),#1b1d20}
+small,.status,.legend,#note div,p,#logs{color:#a6aaad;font-size:14px}
+.status:before{content:"";width:7px;height:7px;border-radius:100%;background:var(--green);margin-right:10px;box-shadow:0 0 10px #bcff6555}
+.gauge{position:relative;max-width:475px;margin:32px auto 0;height:271px}
+#note{position:absolute;top:108px;left:0;right:0}
+#note strong{font:600 104px/1.1 Arial}
+sub{font-size:.42em;vertical-align:baseline;position:absolute;bottom:7%}
+#note strong,.peg span{position:relative}
+#note div{font:18px Arial;letter-spacing:.6px;margin-top:8px}
+#hint{color:var(--green);font-size:17px}
+.primary,.primary:hover,.active,.active:hover{background:var(--green);color:#161c10;font-weight:bold}
+.primary{margin-top:30px;padding:16px 34px;border-radius:30px}
+.primary:hover,.active:hover{background:#d4ff95}
+#start{min-width:220px;font-size:17px}
+.guitar{background:radial-gradient(ellipse,#323233,#1b1d20 72%)}
+.guitar small{letter-spacing:2px}
+#head{position:relative;width:min(445px,100%);margin:14px auto 0}
+#head>svg{display:block}
+.peg,.beats b{border:1px solid #474a4d;background:#282a2d;color:#eee;border-radius:50%;font:600 22px Arial;width:13%;aspect-ratio:1;padding:0 5px 0 0}
+.peg{position:absolute;transform:translateY(-50%)}
+.peg.active,.beats .active{background:var(--green);color:#151714;border-color:var(--green);box-shadow:0 0 22px #bfff651c}
+.peg sub{font-size:.6em}
+.legend{position:absolute;bottom:0;left:0;width:100%;justify-content:center;gap:9px;padding:47px 0 22px;background:linear-gradient(transparent,#1b1d20 50%);pointer-events:none}
+.next{display:flex;width:100%;gap:18px;margin-top:22px;text-align:left;justify-content:start;padding:20px 26px;border-radius:18px}
+.next span,.answer{background:#303929;color:var(--green);padding:13px;border-radius:14px;display:flex}
+.next small{display:block;margin-top:6px}
+.next>svg{margin-left:auto;color:#aaa}
+.lesson{text-align:center;max-width:730px;margin:18px auto}
+p,#logs{font-size:16px;line-height:1.9;margin:22px 0}
+.beats{justify-content:center;gap:12px}
+.beats b{display:grid;place-items:center;padding:0;font-size:16px;width:min(70px,21%)}
+.answer{display:inline-flex;width:40%}
+dialog{width:min(440px,92%)}
+dialog::backdrop{background:#000a}
+form{float:right}
+form button{font-size:24px}
+input{accent-color:var(--green);width:100%}
+@media(max-width:1000px){
+.panels section{padding:22px 15px;height:480px}
+.gauge{height:245px}#note{top:92px}#note strong{font-size:88px}
+#head{margin-top:28px}
+}
+@media(max-width:760px){
+header .wrap{height:58px}header strong{font-size:20px}header strong svg{width:28px}
+nav{position:fixed;bottom:0;left:0;right:0;height:68px;background:#181a1c;z-index:3;margin:0;justify-content:space-evenly;border-top:1px solid var(--line);gap:0}
+nav button{flex-direction:column;font-size:12px;gap:4px;width:33%}.chosen:after{display:none}
+main{padding:15px 0 90px}h1{font-size:23px}.title{margin-bottom:13px}.modes button{padding:5px 17px;font-size:14px}
+.panels{display:block}.panels section{height:auto;padding:16px;border-radius:18px}
+.gauge{margin:6px auto 0;height:165px;max-width:320px}
+#note{top:64px}#note strong{font-size:60px}#note div{font-size:15px;margin-top:4px}
+#hint{font-size:14px}#start{margin-top:14px;padding:11px;font-size:15px}
+.panels .guitar{margin-top:14px;padding-bottom:0}#head{margin:4px auto 0;max-width:350px}
+.legend{font-size:12px;padding:24px 0 12px}.peg{font-size:18px}
+.next,section{padding:16px;gap:12px}.next small{font-size:12px}.next b{font-size:14px}
+}
+@media(max-width:760px){#head{max-width:min(350px,36vh);min-width:260px}.peg{min-width:39px}}
+
+.courseIntro{margin:14px 0;line-height:1.8;color:#ced1d3;font-size:14px}
+.courseIntro a{color:var(--green)}
+.levelFilter{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.levelFilter button{padding:9px 12px;font-size:14px;background:#232629;border-radius:24px}
+.levelFilter [aria-pressed=true]{background:var(--green);color:#132009}
+.courseGroup h2{margin:26px 0 12px}
+.courseGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:10px}
+.courseGrid .next{margin:0;padding:16px 14px;gap:12px;font-size:16px}
+.courseGrid .next[hidden]{display:none}
+.courseGrid .next small{font-size:13px;line-height:1.45}
+.courseGrid .next span{font-size:14px;padding:10px;flex:none}
+.courseGrid .next svg{flex:none}
+.lesson progress{accent-color:var(--green);width:min(320px,90%)}

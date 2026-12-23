@@ -1,0 +1,47 @@
+.tabScore{--gap:23px;display:grid;grid-template-columns:34px repeat(var(--cols),minmax(0,1fr));position:relative;border-right:2px solid #7b8378;margin-top:6px;font-variant-numeric:tabular-nums}
+.tabScore .tabCol,.tabStrings{position:relative;display:grid;grid-template-rows:27px repeat(6,var(--gap)) 23px;align-items:center;padding:0;border:0;gap:0;background:none;border-radius:0;justify-content:stretch;min-width:0}
+.tabScore .tabCol.downbeat{box-shadow:inset 1px 0 #424748}
+.tabScore .tabCol.active{background:#bdfa721c;border-radius:7px;box-shadow:inset 0 -2px var(--green)}
+.tabScore .tabCol:hover{background-color:#bdfa7217}
+.tabScore i{display:grid;place-items:center;position:relative;font:12px system-ui;color:#bcc5be;height:100%}
+.tabCol i:before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#777f81}
+.tabScore em{position:relative;font:bold 15px/1.3 system-ui;min-width:21px;border-radius:6px;background:#2e3337;color:#fff;text-align:center}
+.tabScore .active em{background:var(--green);color:#151a14}
+.tabScore b{font:bold 15px system-ui;color:var(--green);white-space:nowrap;justify-self:center}
+.tabScore small{font:12px system-ui;color:#9ca3a7}
+.tabScore .active small{color:var(--green)}
+.tabHint{text-align:center;font-size:14px;color:var(--green);min-height:22px;padding-top:4px}
+.tabScore+.tabHint{margin-bottom:4px}
+@media(max-width:760px){
+.tabScore{--gap:20px;grid-template-columns:27px repeat(var(--cols),minmax(0,1fr))}
+.tabScore b{font-size:12px;justify-self:start;padding-left:2px}
+.tabScore em{min-width:17px;font-size:14px}
+.tabScore i{font-size:10px}
+.tabHint{font-size:12px}
+.popStage .popWords{margin:4px 0}
+.popStage #popText{min-height:34px;font-size:17px}
+.popStage .popWords button{min-height:19px;padding:1px}
+.player .fingerbar{position:static}
+.player .popHand button{display:flex;flex-direction:row;gap:2px}
+.player .popHand svg{max-width:84px}
+.player .popHand button span{min-width:48px}
+.player .popHand button b{font-size:16px}
+}
+
+.tabStrings b{font:10px system-ui;color:#a5aaaf;justify-self:center;padding:0}
+.tabHint{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.tabHint button{font-size:12px;padding:4px 2px;color:#b4b9bf;white-space:nowrap}
+.tabHint button:disabled{opacity:.35}
+#tabSound{border:1px solid #49514c;border-radius:14px;font-size:14px;padding:7px 14px}
+#tabSound[aria-pressed=true]{background:#35422b;color:var(--green)}
+@media(max-width:760px){.player .popHand #tabSound{width:auto;padding:5px 14px;font-size:12px}}
+
+.player .fingerbar{position:static}
+@media(min-width:761px) and (max-height:920px){
+ .player .popWords{margin:4px 0;gap:1px}
+ .player .popWords button{min-height:22px;padding:2px}
+ .player .popSeek{margin:6px 0}
+ .player .tabScore{--gap:20px}
+ .player .fingerbar svg{max-width:130px}
+ .player .title{margin-top:0}
+}

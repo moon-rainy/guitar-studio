@@ -1,0 +1,85 @@
+const pitch=require('./pitch.js'),assert=require('node:assert/strict')
+for(const rate of [44100,48000,96000]){
+ for(const note of [40,45,50,55,59,64])for(const cents of [-35,0,35]){
+ const f=440*2**((note-69+cents/100)/12)
+ const buf=Float32Array.from({length:4096},(_,i)=>{
+ const t=2*Math.PI*f*i/rate
+ return .22*(Math.sin(t)+.45*Math.sin(2*t)+.25*Math.sin(3*t))*Math.exp(-i/rate*3)})
+ assert(Math.abs(1200*Math.log2(pitch(buf,rate)/f))<2)
+ }
+ assert.equal(pitch(new Float32Array(4096),rate),0)
+}
+console.log('54 tones and 3 silence tests passed')
+
+const fs=require('node:fs'), vm=require('node:vm')
+const sandbox={paths:{},window:{},base:[40,45,50,55,59,64]}
+vm.createContext(sandbox)
+for(const file of ['songs','solo-data','solo-live','sunny','pop-songs','score-tokyo','score-pop0','score-pop1','score-pop2','score-pop3','score-pop4','score-review','fingerings','studio-library']){
+ vm.runInContext(fs.readFileSync(__dirname+'/'+file+'.js','utf8'),sandbox,{filename:file})
+}
+const studio=vm.runInContext('studioLibrary',sandbox)
+assert.equal(studio.menu.length,10)
+for(const [id] of studio.menu){
+ const {rows,times,chords,info,file,optimized}=studio.load(id)
+ assert(optimized,id)
+ const plans=sandbox.window.gripPlans
+ sandbox.window.gripPlans=null
+ const original=studio.load(id)
+ sandbox.window.gripPlans=plans
+ const music=seq=>seq.map(row=>row.map(n=>[n.t,n.len,n.fx,n.voices?.map(v=>[v.pitch,v.delay,v.duration])]))
+ assert.deepEqual(music(rows),music(original.rows))
+ const attacks=rows.flat().filter(n=>!n.rest)
+ if(id==='laojie')assert.equal(attacks.slice(0,6).map(n=>n.f).join(''),'234214')
+ for(const [i,n] of attacks.entries()){
+  assert.equal(n.voices.length,new Set(n.voices.map(v=>v.string)).size)
+  for(const v of n.voices){
+   assert.equal(v.pitch,sandbox.base[6-v.string]+v.fret)
+   assert.equal(!v.f,!v.fret)
+   assert(!v.f||v.fret>=n.position&&v.fret<=n.position+4)
+   for(const w of n.voices)if(w.group===v.group&&v.f&&w.f===v.f)assert.equal(v.fret,w.fret,id)
+  }
+  if(['h','p','/'].includes(n.fx))assert(attacks[i-1].voices.some(v=>v.string===n.string&&(n.fx==='/'?v.f===n.f:n.fx==='h'?v.f<n.f:v.f>n.f)),id)
+ }
+ if(file){
+  const checks=sandbox.window.scoreReview[file]
+  const voices=rows.flatMap(r=>r.flatMap(n=>n.voices||[]))
+  const audited=voices.filter(v=>v.assessment)
+  assert.equal(audited.length,Object.values(checks.reviews).reduce((sum,item)=>sum+Object.keys(item).length,0)+checks.additions.length,id)
+  assert.equal(audited.filter(v=>v.assessment[0]==='推定补音').length,checks.additions.length,id)
+ }
+ assert.equal(rows.length,times.length-1)
+ assert.equal(rows.length,info.length)
+ assert.equal(rows.length,chords.length)
+ rows.forEach((row,i)=>{
+  assert(times[i+1]>times[i] && row.length && chords[i].length,id)
+  for(const c of chords[i])assert(c.notes.every(Number.isFinite),id)
+  for(const n of row){
+   assert(n.t>=0 && n.t<32 && n.len>0,id)
+   if(n.rest)continue
+   assert(n.voices.length>0,id)
+   for(const v of n.voices){
+    assert(v.string>=1 && v.string<=6 && v.fret>=0 && v.fret<=24,id)
+    assert(v.f>=0 && v.f<=4 && Number.isFinite(v.pitch),id)
+   }
+  }
+ })
+}
+console.log('10 studio scores passed')
+
+vm.runInContext(fs.readFileSync(__dirname+'/training.js','utf8'),sandbox)
+const training=vm.runInContext('training',sandbox)
+assert.equal(training.drills.length,17)
+for(const [id] of [...training.menu,...training.drillsMenu])assert(training.levels[training.grades[id][0]])
+for(const d of training.drills){
+ const a=training.load(d)
+ assert.equal(a.rows[0].reduce((sum,n)=>sum+n.len,0),32)
+ for(const n of a.rows[0])for(const v of n.voices||[]){
+  assert.equal(v.pitch,sandbox.base[6-v.string]+v.fret)
+  assert(!v.f||v.fret>=n.position&&v.fret<=n.position+4)
+ }
+}
+for(let level=1;level<=10;level++){
+ assert(training.drills.some(d=>d.level===level))
+ assert(training.menu.some(([id])=>training.grades[id][0]===level))
+}
+console.log('17 training scores and all ten levels passed')

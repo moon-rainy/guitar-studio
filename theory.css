@@ -1,0 +1,116 @@
+main{padding-top:26px}
+.title{margin-bottom:18px}
+.quiet{font-size:14px;padding:8px}
+.chapters,.types,.labGrid,.keys,.contrast,.paired,.neck,.scale,.prog,.choices{display:grid;gap:10px}
+.chapters{grid-template-columns:repeat(4,1fr);padding:5px;border:1px solid var(--line);border-radius:16px;background:#191b1e;margin-bottom:18px}
+.chapters button{gap:12px}
+.chapters small{font:13px monospace;color:#929699}
+.chapters [aria-pressed=true],.soft,.forward{background:#303929;color:var(--green)}
+.chapters [aria-pressed=true] small,.formula,.changed b,.contrast #after,.moved strong,.sequence button b,a{color:var(--green)}
+.lab{background:radial-gradient(ellipse at top left,#252c24,transparent 55%),#1b1d20}
+label{font-size:14px;color:#b8bdba}
+select{padding:7px 14px;margin-left:6px}
+.types{grid-template-columns:repeat(12,1fr);gap:6px;margin:16px 0 20px}
+.types button,.scale button,.prog button,.choices button{background:#26292c;padding:11px 0;font-size:15px}
+.types [aria-pressed=true],.playGreen,.playGreen:hover,.correct{color:#191f13!important;background:var(--green)!important}
+button:hover:not(:disabled){filter:brightness(1.16)}
+.labGrid{grid-template-columns:30% 1fr;align-items:center;gap:18px;border-top:1px solid #ffffff12;padding:20px 0}
+.name h2{font:bold clamp(32px,4vw,54px) Arial;margin:6px 0}
+.formula{font:18px monospace;word-spacing:8px;margin-bottom:14px}
+.name button,.soft,.forward{font-size:14px;padding:10px 14px}
+.notes{display:flex;gap:10px}
+.noteCard,.scale button,.prog button{flex:1;flex-direction:column;gap:12px;border:1px solid #ffffff0d}
+.noteCard{padding:20px 0;background:#232629;color:#f5f7f4}
+.noteCard b{font:600 34px Arial}
+.noteCard.changed{background:#293123;border-color:#baff6c70}
+.keys{grid-template-columns:repeat(15,1fr);gap:4px;margin:0 0 10px}
+.keys button{background:#292c2e;height:64px;padding:0 0 8px;flex-direction:column;justify-content:flex-end;border-radius:5px;gap:6px;color:white}
+.keys small{font-size:12px}
+.keys .lit{background:#414c35;color:var(--green);border-bottom:3px solid}
+.sounding{background:#d1ff8e!important;color:#131713!important}
+.sounding *{color:inherit!important}
+.contrast,.description,.sequence,details{margin-top:16px}
+.contrast{grid-template-columns:32% 1fr;align-items:center}
+h2{font-size:22px;margin:10px 0}
+.contrast span{display:inline-block;border-radius:6px}
+.contrast p,.description p,.sequence p{margin:10px 0;color:#d6dad8}
+details{padding:16px 22px;background:#191b1e;border-radius:12px}
+summary{cursor:pointer;color:#c4cac8}
+.forward{margin:18px 0 0 auto;display:flex}
+.settings{margin:18px 0}
+.paired{grid-template-columns:1fr 1fr;gap:16px}
+.neck{grid-template-columns:repeat(6,1fr);gap:0;margin:10px 0 18px}
+.string{position:relative;flex-direction:column;gap:4px;padding:4px 0;color:white}
+.string div{height:144px;width:100%;position:relative;background:linear-gradient(to right,transparent calc(50% - var(--w)/2),#bdb9ae 0 calc(50% + var(--w)/2),transparent 0),repeating-linear-gradient(#37302a 0 calc(33.333% - 2px),#969089 calc(33.333% - 2px) 33.333%);border-top:4px solid #d4cdbd}
+.string b{position:absolute;left:50%;transform:translate(-50%,-50%);color:#121610!important;background:var(--green);border-radius:50%;width:28px;line-height:28px}
+.string strong{font-size:20px;margin-top:6px}
+.string:disabled{opacity:.48;cursor:default}
+.string.moved div{box-shadow:inset 0 0 40px #c0f86930}
+.scale{grid-template-columns:repeat(7,1fr);margin:14px 0}
+.prog{grid-auto-flow:column;grid-auto-columns:1fr;margin:14px 0}
+.sequence button b{font-size:22px}
+.sequence button{gap:6px}
+a{text-decoration:none;font-size:14px}
+.test{max-width:740px;margin:32px auto;text-align:center;padding:40px}
+.test h2{margin:20px auto;line-height:1.6}
+.choices{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin:32px auto 8px}
+.choices button{color:white;padding:16px 4px}
+.wrong{color:#ffae95!important}
+.choices :disabled{cursor:default}
+@media(max-width:940px){
+.types{grid-template-columns:repeat(6,1fr)}
+.labGrid{grid-template-columns:32% 1fr;gap:8px}
+.notes{gap:5px}
+.noteCard small{font-size:12px}
+.paired section{padding:16px}
+}
+@media(max-width:760px){
+main{padding:14px 0 96px}
+.title,.chapters{margin-bottom:12px}
+.chapters{gap:2px;padding:4px}
+.chapters button{font-size:13px;gap:0;padding:10px 2px;border-radius:9px}
+.chapters small{display:none}
+.types button{font-size:13px;padding:9px 0;border-radius:8px}
+.types{gap:4px;margin:10px 0}
+.pickRoot small{font-size:11px}
+.labGrid,.contrast,.paired{grid-template-columns:1fr}
+.labGrid{padding:12px 0}
+.name{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:3px}
+.name h2{grid-column:1;grid-row:2;margin:0}
+.formula{grid-column:1;grid-row:3;margin:0;font-size:14px;word-spacing:0}
+.name button{grid-row:2;padding:9px}
+.noteCard{padding:12px 0;gap:7px;border-radius:9px}
+.noteCard b{font-size:22px}
+.noteCard small{font-size:11px}
+.notes:has(:nth-child(5)) .noteCard small{font-size:10px}
+.keys{gap:2px}
+.keys button{height:48px;font-size:10px;overflow:visible}
+.keys small{font-size:10px}
+.lab>small,small{font-size:12px}
+.contrast>div:first-child{display:grid;grid-template-columns:1fr auto;align-items:center}
+.contrast h2{grid-column:1;grid-row:2;font-size:18px}
+.contrast button{grid-column:2;grid-row:1/3}
+.contrast p,.description p,.sequence p,details p{font-size:14px;margin:4px 0 8px}
+.settings{gap:6px;margin:12px 0}
+.settings label{display:grid;gap:4px;font-size:12px}
+select{padding:7px 8px;margin:0;font-size:14px}
+h2{font-size:17px}
+.scale{grid-template-columns:repeat(4,1fr);gap:5px}
+.prog{gap:4px}
+.prog small,.scale small{font-size:11px}
+.sequence button b{font-size:16px}
+.sequence .row{gap:5px}
+.soft,.forward{padding:8px;font-size:13px;white-space:nowrap}
+.test{margin:0;padding:22px 14px}
+.choices{grid-template-columns:1fr;gap:8px;margin-top:18px}
+.choices button{padding:12px}
+details{padding:14px;font-size:14px}
+}
+@media(max-width:390px){
+section{padding:12px}
+.pickRoot small{max-width:145px}
+.keys button{font-size:9px}
+.name button{font-size:12px;padding:7px}
+.types button{font-size:11px}
+.prog small{font-size:10px}
+}
