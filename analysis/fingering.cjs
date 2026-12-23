@@ -1,10 +1,7 @@
 // Precompute paths so opening a song on mobile does not run a search.
-process.chdir(require('path').join(__dirname,'..'))
-const fs=require('fs'),vm=require('vm');
-const sandbox={paths:{},window:{},base:[40,45,50,55,59,64]};
-vm.createContext(sandbox);
-for(const file of ['songs','solo-data','solo-live','sunny','pop-songs','score-tokyo','score-pop0','score-pop1','score-pop2','score-pop3','score-pop4','score-review','studio-library'])vm.runInContext(fs.readFileSync(file+'.js','utf8'),sandbox);
-const studio=vm.runInContext('studioLibrary',sandbox);
+const fs=require('node:fs')
+const {root,loadStudio}=require('./load-studio.cjs')
+const {studio}=loadStudio({review:true})
 
 const open=[0,64,59,55,50,45,40]
 const abs=Math.abs
@@ -136,5 +133,5 @@ function plan(track){
 }
 const plans={}
 for(const [id] of studio.menu)plans[id]=plan(studio.load(id))
-fs.writeFileSync('fingerings.js','window.gripPlans='+JSON.stringify(plans)+'\n')
+fs.writeFileSync(root+'/data/fingerings.js','window.gripPlans='+JSON.stringify(plans)+'\n')
 

@@ -116,8 +116,8 @@ for key,score in scores.items():
                 report.append([score['title'],int(np.searchsorted(score['times'],u,side='right')),timeline(u),note(p),s,f,harmony,'推定补音',why])
     result[key]=dict(reviews=reviews,additions=sorted(additions))
     print(key,len(reviews),sum(v[0]=='推定保留' for r in reviews.values() for v in r.values()),len(additions),flush=True)
-(root/'score-review.js').write_text('window.scoreReview='+json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
-with (root/'音符校订.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+(root/'data/score-review.js').write_text('window.scoreReview='+json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
+with (root/'exports/音符校订.csv').open('w',encoding='utf-8-sig',newline='') as stream:
     w=csv.writer(stream)
     w.writerow(['曲名','乐句','录音时间','音名','弦','品','参考和弦','处理','依据'])
     w.writerows(sorted(report,key=lambda r:(r[0],r[1],r[2])))

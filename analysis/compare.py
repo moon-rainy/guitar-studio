@@ -7,7 +7,7 @@ def load(path):
     with path.open(encoding='utf-8-sig') as stream:
         return list(csv.reader(stream))[1:]
 old=load(root/'local-audio/before.csv')
-new=load(root/'Do-Me-Baby-Solo.csv')
+new=load(root/'exports/Do-Me-Baby-Solo.csv')
 pairs=[]
 left=set(range(len(old)))
 right=set(range(len(new)))
@@ -28,7 +28,7 @@ for same,limit in [(True,.08),(False,.055)]:
 blank=['']*10
 pairs.extend(('旧谱独有',old[i],blank) for i in left)
 pairs.extend(('新谱独有',blank,new[j]) for j in right)
-with (root/'Solo-changes.csv').open('w',encoding='utf-8-sig',newline='') as out:
+with (root/'exports/Solo-changes.csv').open('w',encoding='utf-8-sig',newline='') as out:
     w=csv.writer(out)
     w.writerow(['乐句','对照结果','旧时间秒','旧音','新时间秒','新音','新弦','新品','分轨复核'])
     for kind,a,b in sorted(pairs,key=lambda p:float(p[2][1] or p[1][1])):

@@ -14,10 +14,27 @@ python -m http.server 8000 --bind 127.0.0.1
 
 - [进入本机练习室](http://127.0.0.1:8000/index.html#practice)。也可以直接用浏览器打开下载目录中的 `index.html`，点击「练习室」。调音时请允许麦克风访问。
 - 公开仓库提供练习谱、合成示范和分析工具，不包含个人 MP3、歌词、模型或分离音轨。开始练习不需要这些文件。使用录音对照时，请自行准备有权使用的对应版本，在项目根目录创建 `local-audio`，按下表前缀命名，例如 `pop0.mp3`、`pop0-guitar.flac` 和 `pop0-backing.flac`。
-- 安装 Node.js 后可用 `node test.cjs` 检查音高、曲谱和练习数据。以下相对页面链接供本地使用。
+- 安装 Node.js 后可用 `node tests/test.cjs` 检查音高、曲谱和练习数据。以下相对页面链接供本地使用。
 
 
 打开 [练习室曲目列表](index.html#practice)，或直接打开 [六线谱](solo.html#putong)。所有歌曲共用 Do Me, Baby 的练习界面。选择乐句后，点谱上的数字试听，或点「逐音练习」。顶行是最细的 1 弦，0 为空弦。指板绿点中的 1 到 4 分别是食指、中指、无名指和小指。关闭单句循环可连续播放。
+
+## 目录导航
+
+三个入口保留在根目录。用 `index.html` 打开练习室、调音器和记录，`solo.html` 打开六线谱，`theory.html` 打开和弦拆解。
+
+| 目录 | 用途 |
+| --- | --- |
+| [src/js](src/js/) | 页面逻辑、声音播放、曲库加载和基本功课程 |
+| [src/css](src/css/) | 公共样式与各页面布局 |
+| [data](data/) | 曲目元数据、六线谱、校谱结果和指法方案 |
+| [analysis](analysis/) | 分轨、音高识别、校谱、指法计算和导出脚本 |
+| [exports](exports/) | 可下载的逐音表、校订表和 MIDI |
+| [docs](docs/) | [Do Me, Baby 伴奏说明](docs/Do-Me-Baby.md) |
+| [tests](tests/) | 页面资源、音高、谱面、指法和课程测试 |
+| [legacy](legacy/) | 已停用的旧版跟弹界面，仅供查阅 |
+
+`local-audio/` 存放个人录音、歌词、分轨与分析缓存，`preview/` 存放本地预览。两者均由 Git 忽略。
 
 ## 基本功与难度
 
@@ -64,7 +81,7 @@ Prince 前 18 句沿用独奏校订谱，后面 13 句以及其余五首歌来�
 - 蓝色为推定保留。分轨或重复乐句与其他线索相符，继续使用识别到的音。
 - 橙色虚线为待核对。保留原识别音，证据不足时不强行改成和弦内音。
 
-[音符校订表](音符校订.csv) 按曲目、乐句和录音时间排列。校订层保存在 score-review.js 中，原始转谱文件保留。参考和弦是近似编配，界面按十二平均律统一使用升号音名，同音异名的写法可能与调内拼写不同。
+[音符校订表](exports/音符校订.csv) 按曲目、乐句和录音时间排列。校订层保存在 `data/score-review.js` 中，原始转谱文件保留。参考和弦是近似编配，界面按十二平均律统一使用升号音名，同音异名的写法可能与调内拼写不同。
 
 ## 本地维护
 
@@ -77,11 +94,11 @@ python analysis/transcribe.py tokyo pop0 pop1 pop2 pop3 pop4
 python analysis/reconcile.py
 node analysis/fingering.cjs
 node analysis/export-context.cjs --grips
-node export-solo.cjs
-node test.cjs
+node analysis/export-solo.cjs
+node tests/test.cjs
 ~~~
 
-重新生成会覆盖对应的分轨、分析缓存和 score-*.js。Prince 前 18 句另由 solo-live.js 提供。
+重新生成会覆盖对应的分轨、分析缓存和 `data/score-*.js`。Prince 前 18 句另由 `data/solo-live.js` 提供。
 
 ## 和弦拆解
 

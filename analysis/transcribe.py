@@ -121,6 +121,6 @@ def convert(name):
     for _,vs,_,_ in out:
         for v in vs:v.pop()
     output=dict(duration=round(dur,3),events=out)
-    (root/('score-'+name+'.js')).write_text('window.recordingScores??={};window.recordingScores.'+name+'='+json.dumps(output,separators=(',',':'))+'\n')
+    (root/'data'/('score-'+name+'.js')).write_text('window.recordingScores??={};window.recordingScores.'+name+'='+json.dumps(output,separators=(',',':'))+'\n')
     print(name,len(out),sum(len(v) for _,v,_,_ in out),out[0][0],out[-1][0],flush=True)
 for name in sys.argv[1:]:convert(name)

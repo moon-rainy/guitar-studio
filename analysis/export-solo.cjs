@@ -1,9 +1,9 @@
-// Run with node export-solo.cjs after editing the live TAB.
+// Run with node analysis/export-solo.cjs after editing the live TAB.
 const fs=require('node:fs'),assert=require('node:assert/strict')
-process.chdir(__dirname)
+process.chdir(require('node:path').join(__dirname,'..'))
 const {soloTimes:times,soloPositions:positions,liveSolo:rows}=require('node:vm').runInNewContext(
- ['solo-data.js','solo-live.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;({soloTimes,soloPositions,liveSolo})')
-const grips=require('node:vm').runInNewContext(fs.readFileSync('fingerings.js','utf8')+';window.gripPlans.prince',{window:{}})
+ ['solo-data.js','solo-live.js'].map(f=>fs.readFileSync('data/'+f,'utf8')).join('\n')+'\n;({soloTimes,soloPositions,liveSolo})')
+const grips=require('node:vm').runInNewContext(fs.readFileSync('data/fingerings.js','utf8')+';window.gripPlans.prince',{window:{}})
 const lines=['乐句,原声起点秒,建议时值秒,音名,弦,品,左手编号(0空弦),参考和弦,建议技巧,复核']
 const events=[[0,192,27]]
 function tempo(t,micros){events.push([t,255,81,3,micros>>16,(micros>>8)&255,micros&255])}
@@ -45,6 +45,6 @@ events.sort((a,b)=>a[0]-b[0]).forEach(([t,...bytes])=>{
 track.push(0,255,47,0)
 const header=Buffer.from('4d546864000000060000000103c04d54726b00000000','hex')
 header.writeUInt32BE(track.length,18)
-fs.writeFileSync('Do-Me-Baby-Solo.mid',Buffer.concat([header,Buffer.from(track)]))
-fs.writeFileSync('Do-Me-Baby-Solo.csv','\ufeff'+lines.join('\r\n'))
+fs.writeFileSync('exports/Do-Me-Baby-Solo.mid',Buffer.concat([header,Buffer.from(track)]))
+fs.writeFileSync('exports/Do-Me-Baby-Solo.csv','\ufeff'+lines.join('\r\n'))
 console.log({count,notes:lines.length-1,review})

@@ -1,10 +1,7 @@
 // Export untouched transcriptions so re-running inference never compounds edits.
-process.chdir(require('path').join(__dirname,'..'))
-const fs=require('fs'),vm=require('vm');
-const sandbox={paths:{},window:{},base:[40,45,50,55,59,64]};
-vm.createContext(sandbox);
-for(const file of ['songs','solo-data','solo-live','sunny','pop-songs','score-tokyo','score-pop0','score-pop1','score-pop2','score-pop3','score-pop4',...(process.argv.includes('--grips')?['score-review','fingerings']:[]),'studio-library'])vm.runInContext(fs.readFileSync(file+'.js','utf8'),sandbox);
-const studio=vm.runInContext('studioLibrary',sandbox);
+const fs=require('node:fs')
+const {root,loadStudio}=require('./load-studio.cjs')
+const {studio}=loadStudio({grips:process.argv.includes('--grips')})
 
 const scores={},grips=process.argv.includes('--grips')
 const table=[['曲名','乐句','录音时间','音名','弦','品','参考和弦','处理','依据','左手编号（0 空弦）','分组']]
@@ -29,6 +26,6 @@ for(const [id,title] of studio.menu.slice(0,6)){
  })
  scores[a.file]={title,events,times:a.times,harmony:a.chords.flatMap((cs,i)=>cs.map(c=>[a.times[i]+(a.times[i+1]-a.times[i])*c.t/32,c.name,c.notes.map(m=>m%12)]))}
 }
-if(grips)fs.writeFileSync('音符校订.csv','\ufeff'+table.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n'))
+if(grips)fs.writeFileSync(root+'/exports/音符校订.csv','\ufeff'+table.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n'))
 else process.stdout.write(JSON.stringify(scores))
 

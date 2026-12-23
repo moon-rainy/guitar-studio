@@ -45,10 +45,10 @@ main.innerHTML=`<div class="row soloTitle"><div><small>${grade}　/　${song.art
 <p>六线谱最上方是最细的 1 弦，0 代表空弦。数字上下对齐时一起拨，细线表示延音。绿色是当前指法，蓝色是建议保留的手指，灰色是下一音。左右手指法均为练习建议。右手按粗弦到细弦的顺序列出。遇到分组箭头，先弹箭头左边的一组，再松手接右边的一组。手指编号从 1 到 4 分别是食指、中指、无名指和小指。</p>
 <p>先用逐音练习熟悉位置，再慢速循环。点谱上的数字可定位试听。关闭单句循环可连弹全曲。和弦与低音是额外的教学伴奏。</p>
 <p id="legend"></p>
-${prince?'<p>前 18 句沿用校订的现场独奏谱，后续为分轨转谱。<a href="Do-Me-Baby-Solo.csv" download>独奏逐音表</a>　<a href="Do-Me-Baby-Solo.mid" download>独奏 MIDI</a></p>':''}
+${prince?'<p>前 18 句沿用校订的现场独奏谱，后续为分轨转谱。<a href="exports/Do-Me-Baby-Solo.csv" download>独奏逐音表</a>　<a href="exports/Do-Me-Baby-Solo.mid" download>独奏 MIDI</a></p>':''}
 <a href="theory.html">学习和弦构成 ↗</a></details>
 <details id="audit" ${findings.length?'':'hidden'}>
-<summary>校谱与录音对照</summary><div class="auditbar"><select id="filter" aria-label="校谱分类">${categories.map(label=>'<option value="'+label+'">'+label+' · '+findings.filter(item=>item.v.assessment[0]===label).length+' 音</option>').join('')}</select><button id="auditNext">下一处 →</button><a href="音符校订.csv" download>导出全表</a></div>
+<summary>校谱与录音对照</summary><div class="auditbar"><select id="filter" aria-label="校谱分类">${categories.map(label=>'<option value="'+label+'">'+label+' · '+findings.filter(item=>item.v.assessment[0]===label).length+' 音</option>').join('')}</select><button id="auditNext">下一处 →</button><a href="exports/音符校订.csv" download>导出全表</a></div>
 <p id="reason"></p><button id="compare" hidden>听对应乐句</button></details>
 `
 if(drill){

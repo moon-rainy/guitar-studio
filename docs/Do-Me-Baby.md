@@ -1,6 +1,6 @@
 # Do Me, Baby · 东京巨蛋 1990
 
-[现场视频](https://www.youtube.com/watch?v=o5RguQlSBd8)　·　[六线谱练习室](solo.html#prince)
+[现场视频](https://www.youtube.com/watch?v=o5RguQlSBd8)　·　[六线谱练习室](../solo.html#prince)
 
 以下伴奏手型需要变调夹夹第 4 品。练习室六线谱按标准调弦直接读品，无需变调夹。每小节数 1、2、3、4。先用 48 BPM 熟悉手型，熟练后调到约 63.5 BPM。以下为整段现场的吉他伴奏简编，换弦按整拍对齐。独奏的单音旋律不在这份谱内。
 

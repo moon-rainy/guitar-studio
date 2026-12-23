@@ -1,4 +1,4 @@
-const pitch=require('./pitch.js'),assert=require('node:assert/strict')
+const pitch=require('../src/js/pitch.js'),assert=require('node:assert/strict')
 for(const rate of [44100,48000,96000]){
  for(const note of [40,45,50,55,59,64])for(const cents of [-35,0,35]){
  const f=440*2**((note-69+cents/100)/12)
@@ -12,12 +12,8 @@ for(const rate of [44100,48000,96000]){
 console.log('54 tones and 3 silence tests passed')
 
 const fs=require('node:fs'), vm=require('node:vm')
-const sandbox={paths:{},window:{},base:[40,45,50,55,59,64]}
-vm.createContext(sandbox)
-for(const file of ['songs','solo-data','solo-live','sunny','pop-songs','score-tokyo','score-pop0','score-pop1','score-pop2','score-pop3','score-pop4','score-review','fingerings','studio-library']){
- vm.runInContext(fs.readFileSync(__dirname+'/'+file+'.js','utf8'),sandbox,{filename:file})
-}
-const studio=vm.runInContext('studioLibrary',sandbox)
+const {root,loadStudio}=require('../analysis/load-studio.cjs')
+const {sandbox,studio}=loadStudio({grips:true})
 assert.equal(studio.menu.length,10)
 for(const [id] of studio.menu){
  const {rows,times,chords,info,file,optimized}=studio.load(id)
@@ -66,7 +62,7 @@ for(const [id] of studio.menu){
 }
 console.log('10 studio scores passed')
 
-vm.runInContext(fs.readFileSync(__dirname+'/training.js','utf8'),sandbox)
+vm.runInContext(fs.readFileSync(root+'/src/js/training.js','utf8'),sandbox)
 const training=vm.runInContext('training',sandbox)
 assert.equal(training.drills.length,17)
 for(const [id] of [...training.menu,...training.drillsMenu])assert(training.levels[training.grades[id][0]])
@@ -83,3 +79,13 @@ for(let level=1;level<=10;level++){
  assert(training.menu.some(([id])=>training.grades[id][0]===level))
 }
 console.log('17 training scores and all ten levels passed')
+
+for(const file of ['index.html','solo.html','theory.html','src/js/solo.js']){
+ const text=fs.readFileSync(root+'/'+file,'utf8')
+ for(const [,url] of text.matchAll(/(?:src|href)="([^"]+)"/g)){
+  if(url.startsWith('https:')||url.startsWith('local-audio/')||url.includes('$')||url.includes("'"))continue
+  assert(!url.startsWith('legacy/'),url)
+  assert(fs.existsSync(root+'/'+url.split('#')[0]),file+' cannot find '+url)
+ }
+}
+console.log('Page and download paths passed')
