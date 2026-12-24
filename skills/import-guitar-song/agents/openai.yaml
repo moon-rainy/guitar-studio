@@ -1,0 +1,4 @@
+interface:
+  display_name: "弦间 · 新歌扒谱与跟练"
+  short_description: "从本地歌曲录音分离吉他，校订全曲六线谱和指法并接入分级练习室"
+  default_prompt: "使用 $import-guitar-song 将这首录音导入弦间，制作全曲六线谱，校对细节与指法并加入练习室。"

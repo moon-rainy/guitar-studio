@@ -7,7 +7,7 @@ const popSongs=(()=>{
  const thin='GGBB EEdG CCeA aaDD',thinHook='GGbb EEdG CCbE aaDD'
  const spring='CGAG FEDG CGAG FEDG'
  const rows=[
- ['laojie','老街','李荣浩',0,6,'前奏每拍拨三下，数「一、哒、哒」。遇到低音 C 时用 5 弦 3 品，钢琴低音部分移高了八度。',[
+ ['laojie','老街','李荣浩',0,6,'全弦降半音，6/8 拍，保留低音并让空弦自然延音。',[
  [.85,'前奏','CCAA CCAA'],[16.85,'主歌一',street],[48.85,'主歌二',street],[80.85,'过渡',bridge],[98.85,'副歌一',hook],[162.85,'间奏','EEAA EEFF EAaG CG'],[190.85,'主歌三',street],[222.85,'过渡',bridge],[240.85,'副歌二',hook],[304.85,'尾奏','CCAA CC'],[316.85]]],
  ['jimo','寂寞的季节','陶喆',1,1,'拇指拨低音，食指拨 3 弦，中指和无名指一起拨 2 弦与 1 弦。',[
  [9.56,'引子','CC'],[12.64,'主歌一',season],[37.25,'主歌二',seasonB+'GG'],[64.95,'副歌一','CGAC FEDG CGAC FGCC'],[89.56,'主歌三',season],[114.18,'主歌四',seasonB],[138.79,'副歌二','CGAC FEDG CGAC FGCC'],[163.41,'尾段',season],[188.02,'尾声','FGCA FFGC CCCC'],[206.48]]],

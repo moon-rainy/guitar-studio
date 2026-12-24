@@ -22,7 +22,16 @@ try{
 
 function save(){try{localStorage.setItem(prefKey,JSON.stringify({row,rate,revision:3}))}catch{}}
 const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
-const labels=['E','B','G','D','A','E']
+const labels=song.opens.slice().reverse().map(p=>'C D♭ D E♭ E F G♭ G A♭ A B♭ B'.split(' ')[p%12])
+const compound=song.meter==='6/8'
+function grid(i){
+ if(!compound)return Array.from({length:8},(_,j)=>[j*4,j%4+1])
+ const start=soloTimes[i],end=soloTimes[i+1],ticks=[]
+ for(let j=Math.max(0,Math.ceil((start-.85)*3-1e-6));.85+j/3<end-1e-6;j++)
+  ticks.push([Math.max(0,(.85+j/3-start)*32/(end-start)),j%6+1])
+ return ticks
+}
+const grids=rows.map((_,i)=>grid(i))
 const nums=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B']
 const harmony=(t,i=row)=>song.chords[i].findLast(c=>c.t<=t)||song.chords[i][0]
 const speeds=drill?[25,30,35,40,45,50,55,60]:prince?[24,32,40,48,56,63.5]:[.4,.5,.65,.75,.85,1].map(x=>x*tempo)
@@ -42,7 +51,7 @@ main.innerHTML=`<div class="row soloTitle"><div><small>${grade}　/　${song.art
 </section>
 <input hidden id="file" type="file" accept="audio/*"><div class="lessons"><section id="relation"></section></div>
 <details><summary>练习顺序与记谱说明</summary>
-<p>六线谱最上方是最细的 1 弦，0 代表空弦。数字上下对齐时一起拨，细线表示延音。绿色是当前指法，蓝色是建议保留的手指，灰色是下一音。左右手指法均为练习建议。右手按粗弦到细弦的顺序列出。遇到分组箭头，先弹箭头左边的一组，再松手接右边的一组。手指编号从 1 到 4 分别是食指、中指、无名指和小指。</p>
+<p>六线谱最上方是最细的 1 弦，0 代表空弦。数字上下对齐时一起拨，细线表示延音。蓝色横条表示一根手指同时覆盖的弦，右手只拨当前数字对应的弦。绿色是当前指法，蓝色是建议保留的手指，灰色是下一音。左右手指法均为练习建议。右手按粗弦到细弦的顺序列出。遇到分组箭头，先弹箭头左边的一组，再松手接右边的一组。手指编号从 1 到 4 分别是食指、中指、无名指和小指。</p>
 <p>先用逐音练习熟悉位置，再慢速循环。点谱上的数字可定位试听。关闭单句循环可连弹全曲。和弦与低音是额外的教学伴奏。</p>
 <p id="legend"></p>
 ${prince?'<p>前 18 句沿用校订的现场独奏谱，后续为分轨转谱。<a href="exports/Do-Me-Baby-Solo.csv" download>独奏逐音表</a>　<a href="exports/Do-Me-Baby-Solo.mid" download>独奏 MIDI</a></p>':''}
@@ -123,12 +132,12 @@ function render(){
  save();notes=parse(row);seen=''
  if(!drill){
  qs('#phrase').value=row
- qs('#tuning').textContent='标准调弦 · 不夹变调夹'
+ qs('#tuning').textContent=song.tuning+(compound?' · 6/8 拍 · 每拍三音':'')
  const video=qs('#video')
  video.textContent=prince?'现场 '+stamp(soloTimes[row])+' ↗':song.id==='sunny'?'导入歌词':stamp(soloTimes[row])+' – '+stamp(soloTimes[row+1])
  if(prince)video.href='https://www.youtube.com/watch?v=o5RguQlSBd8&t='+Math.floor(soloTimes[row]-.6)+'s'
  if(song.id==='sunny')video.onclick=editLyrics
- }else qs('#tuning').textContent='保持放松 · 疼痛即停'
+ }else qs('#tuning').textContent=song.tuning+' · 保持放松'
  for(const el of document.querySelectorAll('[data-row]'))el.hidden=Math.floor(+el.dataset.row/18)!==Math.floor(row/18)
  qs('#notice').hidden=!empty[row]
  qs('#step').textContent=empty[row]?'下个有谱乐句 →':'逐音练习 →'
@@ -140,7 +149,7 @@ function render(){
  tab.style.minWidth=Math.min(3000,Math.ceil((drill?(song.id==='offbeat'?180:300):832)/gap))+'px'
  tab.innerHTML=song.chords[row].map((ch,i)=>`<span class="chordlabel" style="left:${x(ch.t)}">${ch.name}</span>`).join('')+
  labels.map((l,i)=>`<div class="wireline" style="top:${y(i+1)}px"><small>${i+1} ${l}</small></div>`).join('')+
- repeat(8,i=>`<div class="tick" style="left:${x(i*4)}"><small>${i%4+1}</small></div>`)+[0,16,32].map(t=>`<div class="measure" style="left:${x(t)}"></div>`).join('')+
+ grids[row].map(([t,num])=>`<div class="tick" style="left:${x(t)}"><small>${num}</small></div>`).join('')+[...grids[row].filter(p=>p[1]===1).map(p=>p[0]),32].map(t=>`<div class="measure" style="left:${x(t)}"></div>`).join('')+
  ringing(row).map(v=>`<div class="sustain" title="上一句延音 · ${v.string} 弦 ${v.fret} 品" style="top:${y(v.string)-1}px;left:0;width:${x(v.until)}"></div>`).join('')+
  notes.map(n=>n.rest?'':(n.voices||[n]).map(v=>`<div class="sustain" style="top:${y(v.string)-1}px;left:${x(n.t)};width:calc(${x(Math.min(32-n.t,v.duration??n.len))} - 9px)"></div><button data-t="${n.t}" aria-label="${v.string} 弦 ${v.fret} 品" class="num ${v.assessment?.[0]==='推定补音'?'supplement':v.assessment?.[0]==='推定保留'?'likely':v.assessment||n.review&&!n.voices.some(w=>w.assessment)?'uncertain':''}" style="top:${y(v.string)}px;left:${x(n.t)}">${v.fret}${n.fx?'<sup>'+(n.fx==='q'?'轻':n.fx)+'</sup>':''}</button>`).join('')).join('')+
  (bass&&!useOriginal?song.chords[row].map(({t})=>{
@@ -157,12 +166,18 @@ function hand(n,next){
  const start=n.position??Math.max(1,Math.min(f-2,...(n.voices||[]).filter(v=>v.fret).map(v=>v.fret)),...(n.voices||[]).map(v=>v.fret-4))
  const xp=v=>v===0?43:64+(v-start+.5)*64
  const yp=v=>26+16*(v-1)
+ const bars=(n.barres||[]).map(({from,to,fret,f})=>`<path class="barre" d="M${xp(fret)} ${yp(from)}V${yp(to)}" stroke="#75cce6" stroke-width="16" stroke-linecap="round"><title>${finger[f]}横按 ${fret} 品 · ${from} 到 ${to} 弦</title></path>`).join('')
  const dot=(v,current)=>!v||v.rest||v.fret>start+4||v.fret&&v.fret<start?'':`<circle cx="${xp(v.fret)}" cy="${yp(v.string)}" r="9" fill="${current===2?'#75cce6':current?'#c0f869':'#25282b'}" stroke="${current?'#c0f869':'#ddd'}"/><text x="${xp(v.fret)}" y="${yp(v.string)+4}" fill="${current?'#111':'#eee'}" text-anchor="middle" font-size="14" font-weight="bold">${v.f}</text>`
- return `<svg viewBox="0 0 395 120">${repeat(6,i=>`<path d="M35 ${yp(i+1)}H384" stroke="${n.voices.some(v=>v.string===i+1)?'#c0f869':'#727879'}" stroke-width="${.8+i*.23}"/><text x="12" y="${yp(i+1)+4}" fill="#b4b8b8" font-size="12">${i+1}</text><path d="M${64+64*i} 20v92" stroke="#838885" stroke-width="${i||start!==1?1:4}"/>`)}${repeat(5,i=>`<text x="${xp(start+i)}" y="12" text-anchor="middle" fill="#aaa" font-size="12">${start+i} 品</text>`)}${(next?.voices||[]).map(v=>dot(v,false)).join("")}${(n.keep||[]).map(v=>dot(v,2)).join("")}${(n.voices||[n]).map(v=>dot(v,true)).join("")}</svg>`
+ return `<svg viewBox="0 0 395 120">${repeat(6,i=>`<path d="M35 ${yp(i+1)}H384" stroke="${n.voices.some(v=>v.string===i+1)?'#c0f869':'#727879'}" stroke-width="${.8+i*.23}"/><text x="12" y="${yp(i+1)+4}" fill="#b4b8b8" font-size="12">${i+1}</text><path d="M${64+64*i} 20v92" stroke="#838885" stroke-width="${i||start!==1?1:4}"/>`)}${repeat(5,i=>`<text x="${xp(start+i)}" y="12" text-anchor="middle" fill="#aaa" font-size="12">${start+i} 品</text>`)}${(next?.voices||[]).map(v=>dot(v,false)).join("")}${bars}${(n.keep||[]).map(v=>dot(v,2)).join("")}${(n.voices||[n]).map(v=>dot(v,true)).join("")}</svg>`
 }
 function leftGrip(n){
  if(drill&&song.id==='change'&&n)return n.voices.length===6?'Em · 中指 5 弦，无名指 4 弦':'Am · 中指 4 弦，无名指 3 弦，食指 2 弦'
  if(!n)return '休止'
+ if(n.barres){
+  const label=b=>finger[b.f]+(b.from-b.to<=2?'小横按':'横按')+' '+b.fret+' 品 · '+b.from+'–'+b.to+' 弦'
+  const other=n.voices.filter(v=>v.f&&!n.barres.some(b=>b.f===v.f)).map(v=>finger[v.f]+v.string+'弦'+v.fret+'品')
+  return n.barres.map(label).join('<br>')+(other.length?'<br>'+other.join('、'):'')
+ }
  if(n.voices.length===1)return desc(n)
  const show=v=>v.string+'弦'+(v.fret?v.fret+'品·'+finger[v.f]:'空弦')
  if(n.roll)return [1,2].map(g=>n.voices.filter(v=>v.group===g).map(show).join('、')).join(' → ')
@@ -214,7 +229,7 @@ function draw(t){
  const nextRow=loop?notes:rows[row+1]
  const following=next||(!empty[row]&&nextRow?.find(v=>!v.rest))
  const target=info||following
- qs('#hand').innerHTML=`<div class="grip"><small>${rest?'准备':'左手'}</small><b>${leftGrip(target)}</b></div>${target?hand(target,rest?null:following):'<div></div>'}<small>${!rest&&n.hint?'<strong>'+n.hint+'</strong> · ':''}${rest?'休止时先找好弦位':(pick(n)?'右手 '+pick(n)+'<br>':'')+'下一音　'+(following?song.id==='change'?(following.voices.length===6?'Em':'Am'):desc(following):'结束')}</small>`
+ qs('#hand').innerHTML=`<div class="grip"><small>${rest?'准备':'左手'}</small><b>${leftGrip(target)}</b></div>${target?hand(target,rest?null:following):'<div></div>'}<small>${!rest&&n.hint?'<strong>'+n.hint+'</strong> · ':''}${rest?'休止时先找好弦位':(pick(n)?'右手 '+(n.barres?n.voices.map(v=>v.string).sort((a,b)=>b-a).join('、')+' 弦 · ':'')+pick(n)+'<br>':'')+'下一音　'+(following?song.id==='change'?(following.voices.length===6?'Em':'Am'):desc(following):'结束')}</small>`
  if(drill){
   const source=training.methods[training.source[song.id]]
   qs('#relation').innerHTML='<small>'+grade+' · 练习目标</small><h2>'+song.pass+'</h2><p>可以先逐音练习，再打开节拍。每轮结束后松手休息，觉得吃力就降低速度或回到上一级。</p>'+(source?'<a href="'+source[1]+'" target="_blank" rel="noopener">练法参考 · '+source[0]+' ↗</a>':'')
@@ -274,7 +289,10 @@ function pluck(m,t,len,level,fx='',previous=null,bends=[]){
  }
 }
 function tick(i,k,t,d){
- if(!clipFrom&&k%4===0&&(click||k<0))pluck(k%16===0?88:81,t,.085,.16)
+ if(k<0&&k%4===0)pluck(k%(compound?8:16)===0?88:81,t,.085,.16)
+ if(click&&k>=0)for(const [u,num] of grids[i]){
+  if(Math.floor(u)===k&&u>=clipFrom&&(!compound||num===1||num===4))pluck(num===1?88:81,t+(u-k)*d,.085,.16)
+ }
  if(k<0)return
  const ns=rows[i]
  for(const [j,ch] of song.chords[i].entries()){
@@ -283,7 +301,7 @@ function tick(i,k,t,d){
   if(back)ch.notes.forEach((m,h)=>pluck(m,time+.017*h,len,.07))
   if(bass){
    const [str,f]=thumb(ch.t,ns,i)
-   pluck(base[6-str]+f,time,Math.min(d*6,len),.23)
+   pluck(song.opens[6-str]+f,time,Math.min(d*6,len),.23)
   }
  }
  if(melody)for(const [j,n] of ns.entries()){
@@ -367,7 +385,7 @@ function jump(i){
 function preview(k,low=false){
  mute();initSound();at=k;stepStarted=true;draw(k);revealScore()
  const n=find(k),b=thumb(k)
- if(low)pluck(base[6-b[0]]+b[1],ctx.currentTime+.01,1,.32)
+ if(low)pluck(song.opens[6-b[0]]+b[1],ctx.currentTime+.01,1,.32)
  else if(n&&!n.rest)for(const v of n.voices){
   const unit=(soloTimes[row+1]-soloTimes[row])*tempo/(32*rate)
   pluck(v.pitch,ctx.currentTime+.01+(v.delay||0)*unit,Math.min(1.6,Math.max(.18,(v.duration??n.len)*unit)),.32*n.volume/Math.sqrt(n.voices.length),n.fx,notes[notes.indexOf(n)-1]?.pitch,v.bends)

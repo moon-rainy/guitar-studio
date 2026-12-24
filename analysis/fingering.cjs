@@ -3,15 +3,17 @@ const fs=require('node:fs')
 const {root,loadStudio}=require('./load-studio.cjs')
 const {studio}=loadStudio({review:true})
 
-const open=[0,64,59,55,50,45,40]
+let open
 const abs=Math.abs
 function shapes(n,id,index){
  const orig=n.voices.map(v=>[v.string,v.fret,v.f])
  const fixed=vs=>[{vs,cost:0,pos:Math.max(1,...vs.map(([s,f,h])=>f-h+1))}]
  if(id==='sunny'||id==='prince'&&index<16)return fixed(orig)
  if(id==='laojie'&&index<48){
-  const fingers=[2,3,4,2,1,4,2,3,4,2,1,4,1,3,4,2,4,3,1,3,4,2,4,3]
-  return fixed([[orig[0][0],orig[0][1],fingers[index%24]]])
+  const seq=index%24<12?[[6,3,2],[4,0,0],[3,0,0],[2,3,3],[3,2,1],[3,0,0]]:
+    [[4,2,1],[4,4,4],[3,0,0],[2,3,3],[3,0,0],[4,4,4]]
+  const v=seq[index%6]
+  if(orig.length===1&&open[v[0]]+v[1]===n.pitch)return fixed([v])
  }
  const out=[],vs=[]
  function place(i,lo,hi,used){
@@ -48,7 +50,7 @@ function shapes(n,id,index){
     const end=held[k-1][0]
     if(!vs.some(([st,ft])=>st>s&&st<end&&ft<f)){
      held[k][2]=prev
-     fingers(k+1,prev,bar+(prev===1?2:6)+.45*(end-s))
+     fingers(k+1,prev,bar+(prev===1?1.5:prev===3?14:50)+.45*(end-s))
     }
    }
   }
@@ -59,11 +61,11 @@ function shapes(n,id,index){
   // Two successive grips for dense recorded voicings; last digit is the attack group.
   const rolls={
    '67,63,62,55,46':[[1,3,1,2],[2,4,2,2],[3,7,4,1],[4,5,3,2],[6,6,3,1]],
-   '69,62,59,50,47,43':[[1,5,4,2],[2,3,2,2],[3,4,3,2],[4,0,0,2],[5,2,1,1],[6,3,2,1]],
+   '69,62,59,50,47,43':[[1,5,4,2],[2,3,2,2],[3,4,3,2],[4,0,0,2],[5,2,1,1],[6,5,4,1]],
    '69,57,53,50,41':[[1,5,4,2],[3,2,1,2],[4,3,2,2],[5,5,3,2],[6,1,1,1]]
   }
   const group=rolls[n.voices.map(v=>v.pitch).join(',')]
-  if(!group)throw Error('Review grip '+id+' '+index)
+  if(!group||group.some(([s,f],i)=>open[s]+f!==n.voices[i].pitch))throw Error('Review grip '+id+' '+index)
   return fixed(group)
  }
  return out.sort((a,b)=>a.cost-b.cost).slice(0,60)
@@ -71,10 +73,12 @@ function shapes(n,id,index){
 function tension(a,b){
  const [s,f,h]=a,[t,g,k]=b
  if(s===t)return f!==g||h!==k
+ if(h===1&&k===1&&f===g)return false
  if(!h||!k)return false
  return h===k||(f-g)*(h-k)<0||abs(f-g)>3
 }
 function plan(track){
+ open=[0,...track.opens.slice().reverse()]
  const events=[]
  track.rows.forEach((row,i)=>{
   const unit=(track.times[i+1]-track.times[i])/32
@@ -97,6 +101,9 @@ function plan(track){
      for(const w of last.vs){
       if(w[0]===s&&w[1]===f&&w[2]!==h)cost+=4
       if(h&&w[2]===h&&tension(v,w))cost+=(s===w[0]?2:4)*speed
+      if(h===1&&w[2]===1&&f===w[1]&&s!==w[0])cost-=speed
+      if(h&&w[2]&&abs(h-w[2])===1&&abs(f-w[1])>=2)cost+=3*speed
+      if(h===4&&w[2]===4&&s!==w[0])cost+=2*speed
       if(h&&w[2]&&(f-w[1])*(h-w[2])<0)cost+=1.2*speed
      }
      if(last.vs.length>1&&['h','p','/'].includes(n.fx)&&!last.vs.some(([st,ft,hand])=>st===s&&(n.fx==='/'?hand===h:n.fx==='h'?ft<f&&hand<h:ft>f&&hand>h)))cost+=65

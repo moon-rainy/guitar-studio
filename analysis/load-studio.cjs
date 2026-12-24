@@ -11,7 +11,7 @@ function loadStudio({review=false,grips=false}={}){
   'src/js/songs','data/solo-data','data/solo-live','src/js/sunny','data/pop-songs',
   'data/score-tokyo',...[0,1,2,3,4].map(i=>'data/score-pop'+i)
  ]
- if(review||grips)files.push('data/score-review')
+ if(review||grips)files.push('data/score-review','data/recovered')
  if(grips)files.push('data/fingerings')
  files.push('src/js/studio-library')
  for(const name of files){

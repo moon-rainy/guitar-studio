@@ -3,7 +3,7 @@ const training=(()=>{
  const levels=['全部','起步','入门','基础','衔接','提高','进阶','拓展','挑战','高阶','综合']
  const grades={
   ode:[1,'单音顺阶，练习一拍一音'],tigers:[2,'短句重复，练习换弦'],star:[3,'跨弦跳进与五品换位'],
-  sunny:[4,'开放和弦与分解伴奏'],laojie:[6,'三连音、跨品与保留指'],jimo:[5,'多弦分解与延音衔接'],
+  sunny:[4,'开放和弦与分解伴奏'],laojie:[6,'6/8 拍与开放弦延音'],jimo:[5,'多弦分解与延音衔接'],
   mingnian:[7,'低音移动、跨弦与多音配合'],shouzi:[8,'切分节奏与密集换和弦'],
   putong:[9,'快速装饰音与复杂和弦转换'],prince:[10,'推弦、击勾弦与高把位独奏']
  }
@@ -32,12 +32,12 @@ const training=(()=>{
  add('arp','Em 分解和弦',4,'拇、食、中、无名指依次拨弦','先按住 4 弦 2 品，右手依次拨 4、3、2、1 弦，再重复。听 E、G、B 和高八度 E 怎样叠在一起。','每根弦清楚发声，换到细弦后低音还能延续。',Array.from({length:8},(_,i)=>[[4,2,3],[3,0,0],[2,0,0],[1,0,0]][i%4]))
  add('cross','跨弦与保留指',3,'4 弦 8 品 ↔ 3 弦 9 品','前四拍中指轻留在 4 弦，落下和抬起无名指。后四拍换无名指留在 3 弦，中指轻落轻抬。','能交替保留两根手指，不碰到旁边的弦。',alternate([4,8,2],[3,9,3]))
  ;[[8,9,3],[8,10,4],[5,7,5],[2,4,6]].forEach(([a,b,l],i)=>{
-  add('reach'+(i+1),'跨度 '+(i+1)+' · '+a+' 到 '+b+' 品',l,'6 弦中指 → 5 弦无名指','每拍交替拨一根弦。先允许前一指松开，再试着轻留。只在手放松时增加跨度，不掰手指。'+(i===3?'这就是《老街》开头的两个音。':''),'换弦清晰、手腕自然，没有紧绷感再进下一阶段。',alternate([6,a,2],[5,b,3]))
+  add('reach'+(i+1),'跨度 '+(i+1)+' · '+a+' 到 '+b+' 品',l,'6 弦中指 → 5 弦无名指','每拍交替拨一根弦。先允许前一指松开，再试着轻留。只在手放松时增加跨度，不掰手指。','换弦清晰、手腕自然，没有紧绷感再进下一阶段。',alternate([6,a,2],[5,b,3]))
  })
  const em=[[6,0,0],[5,2,2],[4,2,3],[3,0,0],[2,0,0],[1,0,0]]
  const am=[[5,0,0],[4,2,2],[3,2,3],[2,1,1],[1,0,0]]
  add('change','Em 与 Am 换和弦',4,'每两拍向下扫一次','先按 Em。换到 Am 时中指和无名指一起移向细弦一根，再加食指按 2 弦 1 品。Am 从 5 弦开始扫。','换和弦时不抢拍，Am 不扫到 6 弦。',[em,null,em,null,am,null,am,null])
- add('streetprep','《老街》前奏准备',6,'前六音慢练 · 两拍放松','这是等拍拆分练习。前三音依次用中指、无名指、小指。中指从 6 弦移到 2 弦，留住小指，再按 3 弦 1 品，最后回拨 4 弦。','六个音能放松连起来，再到歌曲里练三连音。',[[6,2,2],[5,4,3],[4,4,4],[2,2,2],[3,1,1],[4,4,4],[],[]])
+ add('streetprep','《老街》前奏准备',6,'前六音慢练 · 两拍放松','先全弦降半音。中指留在 6 弦 3 品，无名指按 2 弦 3 品，食指按 3 弦 2 品再松开。','六个音能放松连起来，再到歌曲里练 6/8 拍。',[[6,3,2],[4,0,0],[3,0,0],[2,3,3],[3,2,1],[3,0,0],[],[]])
  const pair=[[2,5,1],[1,5,1]]
  add('double','双音与移动低音',7,'两根高音弦小横按 · 低音轮换','食指轻按 1、2 弦 5 品，中指和无名指一起拨这两根弦。拇指轮流拨 5 弦、6 弦空弦，放松后再重复。','两根高音弦都清楚，低音能独立切换。',[[5,0,0],pair,[6,0,0],pair,[5,0,0],pair,[6,0,0],pair])
  add('offbeat','弱拍切分',8,'数「一、和、二、和」· 后半拍进入','先数八拍。低音落在第 1、5 拍，双音在第 2、4、6、8 拍的后半拍进入。先跟示范数拍，再拨弦。','后半拍能准确进入，低音不赶拍。',[[5,0,0],pair,null,pair,[5,0,0],pair,null,pair])
@@ -45,9 +45,10 @@ const training=(()=>{
  add('lead','滑音换把与连奏',10,'2 弦上行滑入 · 跨弦回应','无名指从 2 弦 7 品滑到 9 品，食指留在 7 品准备勾弦。随后转到 1 弦，末尾回到 2 弦。','滑音、勾弦与换弦衔接流畅，每拍落点清楚。',[[2,7,3],[2,9,3],[2,7,1],[2,9,3],[1,7,1],[1,9,3],[1,7,1],[2,9,3]])
  drills.sort((a,b)=>a.level-b.level)
  function load(d){
+  const setup=studioLibrary.setup(d.id)
   const seq=[]
   const make=([string,fret,f])=>{
-   const pitch=base[6-string]+fret
+   const pitch=setup.opens[6-string]+fret
    return {string,fret,f,pitch,name:names[pitch%12]}
   }
   d.beats.forEach((b,i)=>{
@@ -67,11 +68,12 @@ const training=(()=>{
    if(d.id==='anchor'&&i%2)n.keep=[make(d.beats[0])]
    if(d.id==='alternate'&&i%2)n.keep=[make(d.beats[0])]
    if(d.id==='cross'&&(i===1||i===3||i===4||i===6))n.keep=[make(d.beats[1-i%2])]
-   if(d.id==='streetprep'&&(i===3||i===4))n.keep=[make(d.beats[2])]
+   if(d.id==='streetprep'&&i)n.keep=[make(d.beats[0])]
    if(n.keep.length)n.hint='轻留'+n.keep[0].string+'弦'+n.keep[0].fret+'品'
    if(d.id==='double'||d.id==='offbeat'){
     n.position=4
-    if(i%2)n.hint='食指小横按 · 两弦同时拨'
+    n.barres=[{from:2,to:1,fret:5,f:1}]
+    n.hint=i%2?'保持小横按，两弦同时拨':'食指保持小横按，拇指拨空弦'
     if(d.id==='offbeat'&&i%2)n.t+=2
    }
    if(d.id==='legato')n.fx=['','h','h','p'][i%4]
@@ -85,7 +87,7 @@ const training=(()=>{
   })
   seq.forEach((n,i)=>n.len=(seq[i+1]?.t??32)-n.t)
   const changes=d.id==='arp'?[{t:0,name:'Em',notes:[52,55,59]}]:d.id==='change'?[{t:0,name:'Em',notes:[52,55,59]},{t:16,name:'Am',notes:[57,60,64]}]:[{t:0,name:'',notes:[]}]
-  return {...d,artist:'基本功',drill:true,type:'八拍练习',tempo:60,times:[0,8],rows:[seq],chords:[changes],lyrics:[],info:[{name:d.focus,tip:d.tip}]}
+  return {...d,...setup,artist:'基本功',drill:true,type:'八拍练习',tempo:60,times:[0,8],rows:[seq],chords:[changes],lyrics:[],info:[{name:d.focus,tip:d.tip}]}
  }
  const menu=[...studioLibrary.menu].sort(([a],[b])=>grades[a][0]-grades[b][0])
  const drillsMenu=drills.map(d=>[d.id,d.title,'基本功'])

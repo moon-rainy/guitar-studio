@@ -9,7 +9,17 @@ const paths={
  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01',
  arrow:'M5 12h14m-6-6 6 6-6 6'}
 function icon(id){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[id]}"/></svg>`}
-const names='EADGBE',oct=[2,2,3,3,3,4],base=[40,45,50,55,59,64]
+const base=[40,45,50,55,59,64]
+let names='EADGBE',oct=[2,2,3,3,3,4],targets=base,preset='standard'
+function tunePreset(value){
+ preset=value
+ targets=base.map((m,i)=>m-(value==='half'?1:value==='drop'&&!i?2:0))
+ names=targets.map(m=>'C D♭ D E♭ E F G♭ G A♭ A B♭ B'.split(' ')[m%12])
+ oct=targets.map(m=>Math.floor(m/12)-1)
+ $('#preset').value=value
+ $('#strings').textContent=names.join(' ')
+ mode(auto)
+}
 let selected=0,auto=true,page=0,ctx,stream,timer,job,version=0,mutedUntil=0,volume=.55,historyLog=[]
 try{historyLog=JSON.parse(localStorage.getItem('xianLog')||'[]')}catch{}
 function record(label){historyLog.unshift({label,date:new Date().toLocaleDateString()});try{localStorage.setItem('xianLog',JSON.stringify(historyLog))}catch{}}
@@ -25,7 +35,7 @@ function tone(hz,delay=0,length=1.6){
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(volume*a*.34,t+.009);g.gain.exponentialRampToValueAtTime(.00001,t+length/(1+i*.23))
  o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+length)
  }}
-function sound(i){mutedUntil=Date.now()+1700;tone(freq(base[i]))}
+function sound(i){mutedUntil=Date.now()+1700;tone(freq(targets[i]))}
 function halt(){pauseSong();version++;clearInterval(timer);clearInterval(job);job=null;stream?.getTracks().forEach(t=>t.stop());stream=null}
 function navigation(n){
  paths.book='M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'
@@ -46,12 +56,12 @@ function tuner(){
  <div class="panels"><section class="meter"><div class="row"><span class="status"></span><small>A4 = 440 Hz</small></div>
  <div class="gauge"><div id="scale"></div><div id="note"></div></div>
  <div id="hint"></div><button class="primary" id="start" onclick="listen()"></button>
- </section><section class="guitar"><div class="row"><b>标准调弦</b><small>E A D G B E</small></div><div id="head"></div>
+ </section><section class="guitar"><div class="row"><select aria-label="调弦方式" id="preset" onchange="tunePreset(this.value)"><option value="standard">标准调弦</option><option value="half">全弦降半音</option><option value="drop">Drop D</option></select><small id="strings"></small></div><div id="head"></div>
  <div class="legend">${icon('sound')} 点击弦钮试听参考音</div></section></div>
  <button class="next" onclick="go(3)"><span>${icon('play')}</span><div><b>调好音了？开始跟弹</b><small>跟着旋律和指法图弹一首歌</small></div>${icon('arrow')}</button>`
- mode(auto);controls()
+ tunePreset(preset);controls()
 }
-function helpTune(){show('<h2>第一次调音</h2><p>抱好吉他，最靠近脸的粗弦是 6 弦，最细的是 1 弦。先点 E₂ 听听 6 弦的声音。</p><p>开启麦克风，轻拨一根弦，不按品。自动模式会匹配最近的标准音。如果识别错弦，切到手动并选定弦。</p><p>偏低时稍微拧紧，偏高时稍微放松。每次只转一点再拨，确认转的是对应弦钮。遇到阻力或音高差很大时先停下检查。</p>')}
+function helpTune(){show('<h2>第一次调音</h2><p>抱好吉他，最靠近脸的粗弦是 6 弦，最细的是 1 弦。先选好调弦方式，取下变调夹，再点弦钮听听 6 弦的声音。</p><p>开启麦克风，轻拨一根弦，不按品。自动模式会匹配最近的标准音。如果识别错弦，切到手动并选定弦。</p><p>偏低时稍微拧紧，偏高时稍微放松。每次只转一点再拨，确认转的是对应弦钮。遇到阻力或音高差很大时先停下检查。</p>')}
 function mode(a){auto=a;document.querySelectorAll('.modes button').forEach((b,i)=>b.classList.toggle('on',i===+!a));drawHead();display()}
 function pick(i){selected=i;mode(false);sound(i)}
 function drawHead(){
@@ -62,9 +72,9 @@ function controls(){
  $('#start').innerHTML=icon('mic')+(stream?'停止拾音':'开启麦克风')
 }
 function display(f=0){
- let i=selected,c=f?Math.round(1200*Math.log2(f/freq(base[i]))):0
+ let i=selected,c=f?Math.round(1200*Math.log2(f/freq(targets[i]))):0
  $('#scale').innerHTML=dial(c)
- $('#note').innerHTML=`<strong>${names[i]}<sub>${oct[i]}</sub></strong><div>${(f||freq(base[i])).toFixed(1)} Hz</div>`
+ $('#note').innerHTML=`<strong>${names[i]}<sub>${oct[i]}</sub></strong><div>${(f||freq(targets[i])).toFixed(1)} Hz</div>`
  $('#hint').textContent=f?(Math.abs(c)<=5?'✓ 已调准':(c<0?'偏低 ':'偏高 ')+Math.abs(c)+' 音分'+(Math.abs(c)>150?' · 请检查选弦':c<0?' · 稍微拧紧':' · 稍微放松')):`请拨动第 ${6-i} 弦${i===0?'（最粗）':i===5?'（最细）':''}`
 }
 async function listen(){
@@ -84,7 +94,7 @@ async function listen(){
  if(prev&&Math.abs(f-prev)<f*.015)f=.4*f+.6*prev
  prev=f;last=Date.now()
  if(auto){
- const dist=base.map(m=>Math.abs(Math.log2(f/freq(m)))),i=dist.indexOf(Math.min(...dist))
+ const dist=targets.map(m=>Math.abs(Math.log2(f/freq(m)))),i=dist.indexOf(Math.min(...dist))
  if(i!==selected){selected=i;drawHead()}
  }
  display(f)
